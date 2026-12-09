@@ -513,7 +513,7 @@ $total_mouvements = count($mouvements);
         <div class="footer">
             <p><strong><?php echo e($nom_boutique); ?></strong></p>
             <p>Document généré automatiquement le <?php echo date('d/m/Y à H:i'); ?></p>
-            <p style="margin-top: 10px; color: #999;">Intégré par Fix iT Engineering - STORESUITE</p>
+            <p style="margin-top: 10px; color: #999;">Intégré par GSoft Innovation - STORESUITE<br>SAV : sav@gsoft-bf.com - +226 07278907 / 76836371</p>
         </div>
     </div>
 </body>

@@ -50,7 +50,7 @@
                     <div class="col-md-4 text-center text-md-end">
                         <div class="text-muted small">
                             Intégré par
-                            <a href="<?php echo e($site_web_footer); ?>" <?php if($site_web_footer !== '#'): ?>target="_blank"<?php endif; ?> class="link-primary fw-bold text-decoration-none">
+                            <a href="mailto:sav@gsoft-bf.com" title="SAV : sav@gsoft-bf.com - +226 07278907 / 76836371" class="link-primary fw-bold text-decoration-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
                                     <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/>
@@ -58,10 +58,10 @@
                                     <line x1="12" y1="12" x2="12" y2="21"/>
                                     <line x1="12" y1="12" x2="4" y2="7.5"/>
                                 </svg>
-                                Store Suite
+                                GSoft Innovation
                             </a>
                         </div>
-                        <div class="text-muted small mt-1">Version 2.0</div>
+                        <div class="text-muted small mt-1">Store Suite v2.0 · SAV : <a href="mailto:sav@gsoft-bf.com" class="link-secondary text-decoration-none">sav@gsoft-bf.com</a></div>
                     </div>
                 </div>
             </div>

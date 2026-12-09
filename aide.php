@@ -773,10 +773,19 @@ if ($is_logged_in) {
                                     </svg>
                                 </div>
                                 <h5 class="card-title mb-1">Créateur & Développeur</h5>
-                                <p class="mb-3" style="font-size: 0.95rem; opacity: 0.95;">Fix iT Engineering</p>
+                                <p class="mb-3" style="font-size: 0.95rem; opacity: 0.95;">GSoft Innovation</p>
                                 <div class="divider divider-light my-3"></div>
-                                <p class="small mb-3" style="opacity: 0.9;">Passionné par l'innovation et la création de solutions logicielles pour les petits commerces.</p>
-                                
+                                <p class="small mb-3" style="opacity: 0.9;">Conception et intégration de solutions logicielles de gestion pour les commerces.</p>
+
+                                <div class="small mb-3" style="opacity: 0.95;">
+                                    <div class="fw-bold mb-1">Service après-vente (SAV)</div>
+                                    <div><a href="mailto:sav@gsoft-bf.com" class="text-white">sav@gsoft-bf.com</a></div>
+                                    <div>
+                                        <a href="tel:+22607278907" class="text-white">+226 07278907</a> /
+                                        <a href="tel:+22676836371" class="text-white">+226 76836371</a>
+                                    </div>
+                                </div>
+
                                 <div class="mt-4">
                                     <?php $site_web_aide = !empty($config['site_web']) ? $config['site_web'] : '#'; ?>
                                     <a href="<?php echo e($site_web_aide); ?>" <?php if($site_web_aide !== '#'): ?>target="_blank"<?php endif; ?> class="btn btn-light btn-sm w-100 mb-2">

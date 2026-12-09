@@ -397,7 +397,8 @@ $flash = get_flash_message();
         
         <!-- Copyright -->
         <div class="copyright-text">
-            Intégré par <span class="developer">Fix iT Engineering</span>
+            Intégré par <span class="developer">GSoft Innovation</span><br>
+            <span style="font-size: 0.8em;">SAV : sav@gsoft-bf.com &middot; +226 07278907 / 76836371</span>
         </div>
     </div>
     

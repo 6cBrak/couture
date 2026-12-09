@@ -144,3 +144,10 @@ Pour toute question ou suggestion, n'hésitez pas à ouvrir une issue sur GitHub
 ---
 
 **⚠️ Note de sécurité** : Ne jamais commit le fichier `config/config.php` avec de vraies credentials. Utilisez des variables d'environnement en production.
+
+## 🛠️ Support (SAV)
+
+Intégré par **GSoft Innovation**
+
+- E-mail : sav@gsoft-bf.com
+- Téléphone : +226 07278907 / 76836371
