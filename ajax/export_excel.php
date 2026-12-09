@@ -126,12 +126,12 @@ switch ($type) {
                 v.numero_facture,
                 v.date_vente,
                 c.nom_client,
-                u.nom_utilisateur,
+                u.nom_complet AS nom_utilisateur,
                 v.montant_total,
                 v.statut
             FROM ventes v
             LEFT JOIN clients c ON v.id_client = c.id_client
-            INNER JOIN utilisateurs u ON v.id_utilisateur = u.id_utilisateur
+            LEFT JOIN utilisateurs u ON v.id_vendeur = u.id_utilisateur
             WHERE DATE(v.date_vente) BETWEEN ? AND ?
             ORDER BY v.date_vente DESC
         ", [$date_debut, $date_fin]);

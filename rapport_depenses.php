@@ -312,7 +312,7 @@ require_once('header.php');
 </div>
 
 <?php if (count($evolution)): ?>
-<script src="<?php echo BASE_URL; ?>dist/libs/apexcharts/apexcharts.min.js"></script>
+<script src="<?php echo BASE_URL; ?>dist/libs/apexcharts/dist/apexcharts.min.js"></script>
 <script>
 const evo = <?php echo json_encode($evolution); ?>;
 const DEVISE = <?php echo json_encode($devise); ?>;
