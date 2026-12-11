@@ -1,6 +1,8 @@
-# À installer dans /etc/cron.d/couture-backup (heures du serveur)
+# À installer dans /etc/cron.d/couture-backup
+# Heures en UTC (Ouagadougou), quel que soit le fuseau du serveur : cron se
+# réveille chaque heure et ne lance la sauvegarde qu'à la bonne heure UTC.
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Base : chaque nuit à 2 h
-0 2 * * * root /bin/bash /opt/couture/scripts/backup.sh db >/dev/null 2>&1
-# Fichiers téléversés : chaque dimanche à 3 h
-0 3 * * 0 root /bin/bash /opt/couture/scripts/backup.sh files >/dev/null 2>&1
+# Base : chaque nuit à 1 h
+0 * * * * root [ "$(date -u +\%H)" = 01 ] && /bin/bash /opt/couture/scripts/backup.sh db >/dev/null 2>&1
+# Fichiers téléversés : chaque dimanche à 1 h 15
+15 * * * * root [ "$(date -u +\%w\%H)" = 001 ] && /bin/bash /opt/couture/scripts/backup.sh files >/dev/null 2>&1

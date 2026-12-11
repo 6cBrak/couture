@@ -2,8 +2,8 @@
 
 | Quoi | Quand | Où | Conservation |
 |---|---|---|---|
-| Base de données | chaque nuit, 2 h | serveur + e-mail | 14 jours |
-| Fichiers téléversés (`uploads/`) | dimanche, 3 h | serveur seulement | 4 semaines |
+| Base de données | chaque nuit, 1 h | serveur + e-mail | 14 jours |
+| Fichiers téléversés (`uploads/`) | dimanche, 1 h 15 | serveur seulement | 4 semaines |
 
 Archives et journal : `/root/backups/couture/`. Configuration : `/etc/couture-backup.conf`.
 Les anciennes archives ne sont supprimées qu'après une sauvegarde réussie.
