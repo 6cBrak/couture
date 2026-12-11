@@ -1,0 +1,6 @@
+# Le Dockerfile fait "COPY . ." vers la racine web : ne rien y mettre de secret
+.env
+.env.*
+.git
+.github
+scripts

@@ -1,0 +1,21 @@
+# Copier vers /etc/couture-backup.conf (chmod 600) et remplir SUR LE SERVEUR.
+# Ne jamais committer le fichier rempli.
+
+# Serveur SMTP : 587 = starttls, 465 = ssl
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURITY=starttls
+SMTP_USER=
+SMTP_PASS=
+
+# Expéditeur (souvent identique à SMTP_USER) et destinataire des sauvegardes
+MAIL_FROM=
+MAIL_TO=
+
+# Valeurs par défaut, à modifier seulement si nécessaire
+#APP_DIR=/opt/couture
+#BACKUP_DIR=/root/backups/couture
+#DB_CONTAINER=couture_db
+#MAX_MAIL_MB=20
+#KEEP_DB_DAYS=14
+#KEEP_FILES_DAYS=28

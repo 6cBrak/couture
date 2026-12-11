@@ -1,0 +1,6 @@
+# À installer dans /etc/cron.d/couture-backup (heures du serveur)
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Base : chaque nuit à 2 h
+0 2 * * * root /bin/bash /opt/couture/scripts/backup.sh db >/dev/null 2>&1
+# Fichiers téléversés : chaque dimanche à 3 h
+0 3 * * 0 root /bin/bash /opt/couture/scripts/backup.sh files >/dev/null 2>&1

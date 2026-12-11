@@ -1,0 +1,4 @@
+# Scripts exécutés sur le serveur Linux : toujours en LF, même sous Windows
+*.sh      text eol=lf
+*.py      text eol=lf
+scripts/* text eol=lf
