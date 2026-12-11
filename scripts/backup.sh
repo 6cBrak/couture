@@ -6,6 +6,7 @@
 # Configuration : /etc/couture-backup.conf (voir backup.conf.example)
 set -Eeuo pipefail
 umask 077
+export TZ=UTC    # noms de fichiers et journal en heure de Ouagadougou
 
 CONF=${BACKUP_CONF:-/etc/couture-backup.conf}
 MODE=${1:-}
@@ -25,6 +26,10 @@ conf() {
     printf '%s' "${v:-$2}"
 }
 
+NAME=$(conf BACKUP_NAME StoreSuite)
+if [[ ! $NAME =~ ^[A-Za-z0-9_-]+$ ]]; then
+    echo "BACKUP_NAME : lettres, chiffres, _ et - seulement" >&2; exit 2
+fi
 APP_DIR=$(conf APP_DIR "$(dirname "$SCRIPT_DIR")")
 BACKUP_DIR=$(conf BACKUP_DIR /root/backups/couture)
 DB_CONTAINER=$(conf DB_CONTAINER couture_db)
@@ -62,7 +67,7 @@ on_exit() {
     if ((${#TMP[@]})); then rm -f -- "${TMP[@]}"; fi
     if ((rc != 0)); then
         log "sauvegarde en échec (code $rc)"
-        send_mail "[ALERTE] Échec de la sauvegarde StoreSuite ($MODE) sur $HOST" \
+        send_mail "[ALERTE] Échec de la sauvegarde $NAME ($MODE) sur $HOST" \
             "La sauvegarde « $MODE » a échoué sur $HOST. Dernières lignes du journal $LOG :
 
 $(tail -n 20 "$LOG")" || log "impossible d'envoyer l'e-mail d'alerte"
@@ -87,13 +92,13 @@ fi
 exec 9>"$BACKUP_DIR/.lock-$MODE"
 flock -n 9 || fail "une sauvegarde « $MODE » est déjà en cours"
 
-STAMP=$(date +%F_%H%M%S)
+STAMP=$(date +%F_%Hh%Mm%S)
 
 # Supprime les archives plus vieilles que N jours (seulement après un succès)
 purge() { find "$BACKUP_DIR" -maxdepth 1 -type f -name "$1" -mmin +$(($2 * 1440)) -delete; }
 
 backup_db() {
-    local out=$BACKUP_DIR/db_$STAMP.sql.gz part tables size
+    local out=$BACKUP_DIR/${NAME}_db_$STAMP.sql.gz part tables size
     part=$out.part
     TMP+=("$part")
 
@@ -110,9 +115,10 @@ backup_db() {
 
     mv "$part" "$out"
     log "dump vérifié : $out ($size octets, $tables tables)"
-    purge 'db_*.sql.gz' "$KEEP_DB_DAYS"
+    purge "${NAME}_db_*.sql.gz" "$KEEP_DB_DAYS"
+    purge 'db_*.sql.gz' "$KEEP_DB_DAYS"    # ancien nommage
 
-    local subject="Sauvegarde StoreSuite du $(date +%d/%m/%Y) ($HOST)"
+    local subject="Sauvegarde $NAME du $(date +%d/%m/%Y) ($HOST)"
     local details="Base sauvegardée : $tables tables, $size octets compressés.
 Fichier sur le serveur : $out"
     local rc=0
@@ -134,7 +140,7 @@ Le fichier dépasse la limite du serveur mail ($MAX_MAIL_MB Mo) : récupérez-le
 }
 
 backup_files() {
-    local out=$BACKUP_DIR/uploads_$STAMP.tar.gz part rc=0
+    local out=$BACKUP_DIR/${NAME}_fichiers_$STAMP.tar.gz part rc=0
     part=$out.part
     TMP+=("$part")
 
@@ -146,7 +152,8 @@ backup_files() {
     tar -tzf "$part" >/dev/null 2>>"$LOG" || fail "archive illisible"
 
     mv "$part" "$out"
-    purge 'uploads_*.tar.gz' "$KEEP_FILES_DAYS"
+    purge "${NAME}_fichiers_*.tar.gz" "$KEEP_FILES_DAYS"
+    purge 'uploads_*.tar.gz' "$KEEP_FILES_DAYS"    # ancien nommage
     log "SUCCÈS : $out ($(stat -c %s "$out") octets)"
 }
 

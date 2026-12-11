@@ -30,6 +30,7 @@ nano /etc/couture-backup.conf
 | `SMTP_USER` / `SMTP_PASS` | identifiants de la boîte d'envoi |
 | `MAIL_FROM` | adresse d'expédition (souvent `SMTP_USER`) |
 | `MAIL_TO` | adresse qui reçoit les sauvegardes et les alertes |
+| `BACKUP_NAME` | début du nom des archives, ex. `StoreSuite_Maydan` (date et heure UTC ajoutées) |
 
 Le mot de passe de la base n'est pas à saisir : il est lu dans le conteneur.
 
@@ -72,8 +73,8 @@ Cette opération remplace les données actuelles.
 ```bash
 cd /opt/couture
 set -o pipefail
-ls -lh /root/backups/couture/db_*
-F=/root/backups/couture/db_AAAA-MM-JJ_HHMMSS.sql.gz   # choisir le fichier
+ls -lh /root/backups/couture/*_db_*
+F=/root/backups/couture/StoreSuite_Maydan_db_AAAA-MM-JJ_HHhMMmSS.sql.gz   # choisir le fichier
 gzip -t "$F" && echo archive OK
 
 bash scripts/backup.sh db          # garder l'état actuel avant d'écraser
@@ -83,13 +84,13 @@ docker compose start app
 ```
 
 Depuis une pièce jointe reçue par e-mail, copiez d'abord le fichier sur le serveur :
-`scp db_....sql.gz root@IP_DU_VPS:/root/backups/couture/`
+`scp StoreSuite_Maydan_db_....sql.gz root@IP_DU_VPS:/root/backups/couture/`
 
 ## Restaurer les fichiers téléversés
 
 ```bash
 mkdir -p /root/restauration
-tar -xzf /root/backups/couture/uploads_AAAA-MM-JJ_HHMMSS.tar.gz -C /root/restauration
+tar -xzf /root/backups/couture/StoreSuite_Maydan_fichiers_AAAA-MM-JJ_HHhMMmSS.tar.gz -C /root/restauration
 cp -a /root/restauration/uploads/. /opt/couture/uploads/
 cd /opt/couture && docker compose restart app    # rétablit les droits
 ```
