@@ -47,6 +47,7 @@ try {
             
         case 'produits':
             // Supprimer tous les produits et réinitialiser le stock
+            db_execute("DELETE FROM stock_par_depot");
             db_execute("DELETE FROM mouvements_stock");
             db_execute("DELETE FROM produits");
             log_activity('REINIT', 'Suppression de tous les produits', ['type' => 'produits']);
@@ -102,6 +103,7 @@ try {
             // Supprimer toutes les données
             db_execute("DELETE FROM details_vente");
             db_execute("DELETE FROM ventes");
+            db_execute("DELETE FROM stock_par_depot");
             db_execute("DELETE FROM mouvements_stock");
             db_execute("DELETE FROM produits");
             db_execute("DELETE FROM clients");
