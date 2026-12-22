@@ -1,7 +1,9 @@
 <?php
 /**
- * BILAN JOURNALIER — Planificateur de tâches Windows, 20h00
- * Commande : C:\xampp\php\php.exe C:\xampp\htdocs\couture\cron\bilan_journalier.php
+ * BILAN JOURNALIER — 20h00
+ * Serveur Docker : cron (voir Dockerfile et docker-entrypoint.sh)
+ * Windows local  : Planificateur de tâches
+ *   C:\xampp\php\php.exe C:\xampp\htdocs\couture\cron\bilan_journalier.php
  */
 define('CLI_MODE', true);
 require_once __DIR__ . '/../config/config.php';
@@ -9,8 +11,8 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/BilanMailer.php';
 
 try {
-    $pdo    = get_pdo();
-    $config = $pdo->query("SELECT * FROM configuration WHERE id_config=1")->fetch(PDO::FETCH_ASSOC);
+    // $pdo est créé par config/database.php
+    $config =$pdo->query("SELECT * FROM configuration WHERE id_config=1")->fetch(PDO::FETCH_ASSOC);
 
     if (empty($config['bilan_actif']))    exit("Bilan désactivé.\n");
     if (empty($config['email_bilan']))    exit("Email destinataire non configuré.\n");

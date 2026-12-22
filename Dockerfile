@@ -23,7 +23,9 @@ RUN chown -R www-data:www-data /var/www/html/uploads \
     && chmod -R 775 /var/www/html/uploads
 
 # Cron : bilan journalier à 20h00
-RUN echo "0 20 * * * www-data /usr/local/bin/php /var/www/html/cron/bilan_journalier.php >> /var/log/bilan_journalier.log 2>&1" \
+# cron ne transmet pas les variables d'environnement du conteneur : le script
+# d'entrée les écrit dans /etc/couture-cron.env, chargé avant chaque exécution.
+RUN printf 'SHELL=/bin/bash\n0 20 * * * www-data . /etc/couture-cron.env && /usr/local/bin/php /var/www/html/cron/bilan_journalier.php >> /var/log/bilan_journalier.log 2>&1\n' \
     > /etc/cron.d/bilan_journalier \
     && chmod 0644 /etc/cron.d/bilan_journalier
 

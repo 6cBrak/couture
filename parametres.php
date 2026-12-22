@@ -564,7 +564,7 @@ include 'header.php';
                                         Activer l'envoi automatique du bilan à 20h00
                                     </label>
                                 </div>
-                                <small class="text-muted">Le script doit être planifié via le Planificateur de tâches Windows.</small>
+                                <small class="text-muted">Sur le serveur, l'envoi est planifié automatiquement (heure du serveur). En local sous Windows, utilisez le Planificateur de tâches.</small>
                             </div>
                             <div class="col-md-8">
                                 <label class="form-label">Email du destinataire (chef / patron)</label>
